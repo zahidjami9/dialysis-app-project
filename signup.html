@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Facility Signup | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-body">
+
+  <main class="auth-wrapper">
+
+    <section class="auth-left">
+      <div class="brand-mark light">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis Bedside</h3>
+          <span>Facility Onboarding</span>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <div class="eyebrow">Approval-based SaaS access</div>
+
+        <h1>Register your dialysis facility for secure documentation.</h1>
+
+        <p>
+          Submit your facility request. Once reviewed and approved by the platform admin,
+          your 3-day free trial will begin and your team can start documenting care securely.
+        </p>
+
+        <div class="auth-points">
+          <span>3-Day Free Trial</span>
+          <span>Admin Approval Required</span>
+          <span>Role-Based Access</span>
+          <span>Secure Clinical Records</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-right">
+      <div class="auth-card signup-card fade-up">
+
+        <div class="mobile-brand">
+          <div class="brand-icon">DB</div>
+
+          <div>
+            <h3>Dialysis Bedside</h3>
+            <span>Facility Signup</span>
+          </div>
+        </div>
+
+        <span class="page-kicker">Start 3-Day Trial</span>
+
+        <h2>Create Facility Request</h2>
+
+        <p>
+          Your account will stay pending until Super Admin approval. After approval,
+          you will be able to login and start using the platform.
+        </p>
+
+        <form onsubmit="signupUser(event)" class="signup-form professional-signup-form">
+
+          <div class="signup-field-grid">
+
+            <div class="form-field">
+              <label>Full Name</label>
+              <input id="signupFullName" type="text" placeholder="Enter full name" required />
+            </div>
+
+            <div class="form-field">
+              <label>Work Email</label>
+              <input id="signupEmail" type="email" placeholder="name@clinic.com" required />
+            </div>
+
+            <div class="form-field">
+              <label>Password</label>
+              <input id="signupPassword" type="password" placeholder="Example: Test@12345" required />
+            </div>
+
+            <div class="form-field">
+              <label>Your Role</label>
+              <select id="signupRole" required>
+                <option value="">Select role</option>
+                <option value="Facility Admin">Facility Admin</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Nurse">Nurse</option>
+                <option value="Dialysis Technician">Dialysis Technician</option>
+                <option value="Viewer">Viewer</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Clinic / Facility Name</label>
+              <input id="signupFacilityName" type="text" placeholder="Enter facility name" required />
+            </div>
+
+            <div class="form-field">
+              <label>Phone Number</label>
+              <input id="signupPhone" type="text" placeholder="+1 000 000 0000" />
+            </div>
+
+            <div class="form-field">
+              <label>Country</label>
+              <input id="signupCountry" type="text" placeholder="Country" />
+            </div>
+
+            <div class="form-field">
+              <label>State / Province</label>
+              <input id="signupState" type="text" placeholder="State / Province" />
+            </div>
+
+            <div class="form-field">
+              <label>Facility Type</label>
+              <select id="signupFacilityType">
+                <option value="">Select facility type</option>
+                <option value="Dialysis Clinic">Dialysis Clinic</option>
+                <option value="Hospital Dialysis Unit">Hospital Dialysis Unit</option>
+                <option value="Private Clinic">Private Clinic</option>
+                <option value="Home Dialysis Provider">Home Dialysis Provider</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Staff Count</label>
+              <select id="signupStaffCount">
+                <option value="">Select staff count</option>
+                <option value="1-5">1-5</option>
+                <option value="6-10">6-10</option>
+                <option value="10-20">10-20</option>
+                <option value="20-50">20-50</option>
+                <option value="50+">50+</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-field full-field">
+            <label>Reason for Using Dialysis Bedside</label>
+            <textarea id="signupReason" placeholder="Briefly explain why your facility wants to use Dialysis Bedside"></textarea>
+          </div>
+
+<label class="hipaa-agreement-box">
+  <input id="signupHipaaAgreement" type="checkbox" required />
+  <span>
+    I agree to follow HIPAA/privacy guidelines and confirm that I will use this app only for authorized dialysis documentation.
+    <a href="hipaa-guidelines.html" target="_blank">Read guidelines</a>
+  </span>
+</label>
+
+<button class="primary-btn full-btn" type="submit">
+  Submit Signup Request
+</button>
+
+<div id="signupMessage" class="form-message"></div>
+
+        <div class="auth-link-panel">
+          <p>
+            Already approved?
+            <a href="login.html">Login here</a>
+          </p>
+
+          <p>
+            Want to compare pricing?
+            <a href="plans.html">View plans</a>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=70"></script>
+</body>
+</html>

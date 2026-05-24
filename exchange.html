@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Secure Exchange | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Secure Exchange</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a class="active" href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Controlled Patient Access</span>
+
+          <h1>Secure Facility Exchange</h1>
+
+          <p>
+            Request, review, approve, or reject cross-facility access for patient treatment history.
+            This keeps patient data controlled while supporting continuity of care.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="loadExchangeRequests()">
+            Refresh Requests
+          </button>
+
+          <span class="status-pill blue">Controlled Access</span>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏥</div>
+          <span>Requesting Facility</span>
+          <strong>Secure</strong>
+          <p>Facility asks for patient access</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <span>Patient MRN</span>
+          <strong>Search</strong>
+          <p>Request by patient record ID</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <span>Approval Flow</span>
+          <strong>Admin</strong>
+          <p>Approved by authorized admin</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔐</div>
+          <span>Audit Trail</span>
+          <strong>Tracked</strong>
+          <p>Every access request is logged</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Request Patient Access</h2>
+            <p>
+              Use this when a patient is being treated at another facility and previous dialysis history is needed.
+            </p>
+          </div>
+
+          <span class="status-pill blue">New Request</span>
+        </div>
+
+        <form class="patient-form" onsubmit="createExchangeRequest(event)">
+          <input id="exchangePatientName" type="text" placeholder="Patient name" required />
+          <input id="exchangeMrn" type="text" placeholder="MRN / Patient ID" required />
+
+          <select id="exchangeAccessLevel">
+            <option value="Read Only">Read Only</option>
+            <option value="Treatment History">Treatment History</option>
+            <option value="Full Clinical Summary">Full Clinical Summary</option>
+          </select>
+
+          <textarea
+            id="exchangeReason"
+            placeholder="Reason for access request"
+            required
+          ></textarea>
+
+          <button class="primary-btn" type="submit">
+            Submit Access Request
+          </button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Exchange Requests</h2>
+            <p>
+              Pending, approved, rejected, and revoked requests appear here.
+            </p>
+          </div>
+
+          <input
+            class="search-input"
+            id="exchangeSearch"
+            oninput="loadExchangeRequests()"
+            placeholder="Search requests..."
+          />
+        </div>
+
+        <div class="record-list" id="exchangeRequestList">
+          <div class="patient-card">
+            <h3>Loading secure exchange requests...</h3>
+            <p>Please wait while requests load.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Approved Exchange Records</h2>
+            <p>
+              Enter MRN to view treatment records approved through secure exchange.
+            </p>
+          </div>
+
+          <span class="status-pill green">Approved Access</span>
+        </div>
+
+        <form class="patient-form" onsubmit="loadApprovedExchangeRecords(event)">
+          <input id="approvedExchangeMrn" type="text" placeholder="Enter approved MRN" required />
+
+          <button class="secondary-btn" type="submit">
+            View Approved Records
+          </button>
+        </form>
+
+        <div class="record-list" id="approvedExchangeRecords">
+          <div class="patient-card">
+            <h3>No approved exchange records loaded</h3>
+            <p>Enter an MRN above after access has been approved.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Connected Facilities</h2>
+            <p>
+              Existing facility access list from the current facility module.
+            </p>
+          </div>
+
+          <span class="status-pill green">Facility List</span>
+        </div>
+
+        <div class="record-list" id="facilityList">
+          <div class="patient-card">
+            <h3>Loading connected facilities...</h3>
+            <p>Please wait while facility access records load.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Security Rules</h2>
+            <p>
+              Secure exchange should support care coordination without open patient data exposure.
+            </p>
+          </div>
+
+          <span class="status-pill blue">Policy</span>
+        </div>
+
+        <ul class="security-list">
+          <li>Users from another facility cannot automatically see patient records.</li>
+          <li>A facility must submit a secure access request using patient name and MRN.</li>
+          <li>Super Admin or the target Facility Admin can approve or reject the request.</li>
+          <li>Approved access should be read-only unless a higher permission is granted.</li>
+          <li>Every request, approval, rejection, and record view is saved in audit logs.</li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=90"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadFacilities();
+      loadExchangeRequests();
+    });
+  </script>
+
+</body>
+</html>

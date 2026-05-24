@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Subscription Plans | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="landing-body">
+
+  <main class="plans-page">
+
+    <nav class="landing-nav">
+      <div class="brand-mark">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis Bedside</h3>
+          <span>Dialysis Documentation Plans</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="outline-btn" onclick="location.href='index.html'">
+          Home
+        </button>
+
+        <button class="outline-btn" onclick="location.href='signup.html'">
+          Start Trial
+        </button>
+
+        <button class="primary-btn" onclick="location.href='login.html'">
+          Login
+        </button>
+      </div>
+    </nav>
+
+    <section class="plans-hero">
+      <span class="page-kicker">Simple Access Plans</span>
+
+      <h1>Choose how you want to use Dialysis Bedside.</h1>
+
+      <p>
+        Built for individual documentation, facility administration, and hospital/facility IP-based access.
+        Users agree to HIPAA/privacy guidelines and can document, review, and print dialysis treatments.
+      </p>
+    </section>
+
+    <section class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-head">
+          <span>Individual User</span>
+          <h2>$50</h2>
+          <p>per month</p>
+        </div>
+
+        <ul>
+          <li>✓ One individual user account</li>
+          <li>✓ Document dialysis treatments</li>
+          <li>✓ Pre-treatment section</li>
+          <li>✓ MD order section</li>
+          <li>✓ Treatment monitoring</li>
+          <li>✓ Post-treatment result</li>
+          <li>✓ Print one or all documented treatments</li>
+        </ul>
+
+        <button class="primary-btn full-btn" onclick="selectPlan('Individual User')">
+          Choose Individual
+        </button>
+      </div>
+
+      <div class="pricing-card featured-plan">
+        <div class="popular-badge">Facility Plan</div>
+
+        <div class="pricing-head">
+          <span>Facility Administration</span>
+          <h2>Custom</h2>
+          <p>facility rate</p>
+        </div>
+
+        <ul>
+          <li>✓ Facility admin access</li>
+          <li>✓ Multiple patient documentation</li>
+          <li>✓ Multiple staff users</li>
+          <li>✓ Doctors and facility admins can review records</li>
+          <li>✓ Print facility-level documentation</li>
+          <li>✓ User management</li>
+          <li>✓ Audit logs</li>
+          <li>✓ Secure exchange workflow</li>
+        </ul>
+
+        <button class="primary-btn full-btn" onclick="selectPlan('Facility Administration')">
+          Choose Facility Admin
+        </button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-head">
+          <span>Facility IP Infrastructure</span>
+          <h2>Custom</h2>
+          <p>hospital / facility setup</p>
+        </div>
+
+        <ul>
+          <li>✓ Facility IP access allowance</li>
+          <li>✓ Hospital/facility system access support</li>
+          <li>✓ Broader facility network usage</li>
+          <li>✓ Infrastructure setup support</li>
+          <li>✓ Secure backend/API configuration</li>
+          <li>✓ Best for larger hospital environments</li>
+        </ul>
+
+        <button class="secondary-btn full-btn" onclick="selectPlan('Facility IP Infrastructure')">
+          Request IP Access
+        </button>
+      </div>
+
+    </section>
+
+    <section class="trial-note">
+      <h2>How Access Works</h2>
+
+      <p>
+        Users do not need MD proof or complicated verification. They agree to HIPAA/privacy guidelines,
+        login, document dialysis treatments, and print records. Facility-level access is available when
+        a facility pays for administration or IP infrastructure access.
+      </p>
+    </section>
+
+    <section class="trial-note">
+      <h2>Documentation Focus</h2>
+
+      <p>
+        The app is focused on precise dialysis documentation: pre-treatment, MD order section,
+        treatment monitoring, post-treatment result, uploaded files, final sign-off, and printing.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=100"></script>
+</body>
+</html>

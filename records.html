@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Treatment Records | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Treatment Records</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a class="active" href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Treatment History</span>
+
+          <h1>Treatment Records</h1>
+
+          <p>
+            Review saved drafts, signed records, prescription history, uploaded files,
+            patient response, and clinical outcomes.
+          </p>
+        </div>
+
+   <div class="topbar-actions">
+<button class="secondary-btn" id="printAllTreatmentsBtn" onclick="printAllTreatments()">
+  Print All
+</button>
+
+  <button class="secondary-btn" onclick="location.href='patients.html'">
+    Patients
+  </button>
+
+  <button class="primary-btn" onclick="location.href='treatment.html'">
+    + New Treatment
+  </button>
+</div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <span>Draft Records</span>
+          <strong>Resume</strong>
+          <p>Continue unfinished documentation</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔒</div>
+          <span>Locked Records</span>
+          <strong>Signed</strong>
+          <p>Protected final documentation</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📎</div>
+          <span>Attachments</span>
+          <strong>Files</strong>
+          <p>Flowsheets and supporting PDFs</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🩺</div>
+          <span>Clinical Review</span>
+          <strong>Ready</strong>
+          <p>Doctors can review outcomes</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+         <h2 id="recordsAccessTitle">Clinical Treatment History</h2>
+<p id="recordsAccessSubtitle">
+  Search by patient name, MRN, facility, status, prescription, or outcome.
+</p>
+          </div>
+
+          <input
+            class="search-input"
+            id="recordSearch"
+            oninput="loadTreatmentRecords()"
+            placeholder="Search records..."
+          />
+        </div>
+
+        <div class="record-list" id="recordsList">
+          <div class="patient-card">
+            <h3>Loading treatment records...</h3>
+            <p>Please wait while records load from the secure database.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Record Controls</h2>
+            <p>
+              Each record supports detail view, draft resume, file attachments, and PDF printing.
+            </p>
+          </div>
+
+          <span class="status-pill blue">Clinical Workflow</span>
+        </div>
+
+        <div class="feature-grid smaller">
+          <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>PDF / Print</h3>
+            <p>Open the full record and print or save as PDF for approved clinical use.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🕒</div>
+            <h3>Resume Draft</h3>
+            <p>Continue unfinished treatment drafts that were autosaved to the backend.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Audit Ready</h3>
+            <p>Important record activity is tracked through the audit log workflow.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadTreatmentRecords();
+    });
+  </script>
+
+</body>
+</html>

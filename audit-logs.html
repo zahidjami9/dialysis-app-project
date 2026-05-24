@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Audit Logs | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Audit Logs</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a class="active" href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Security & Compliance</span>
+
+          <h1>Audit Logs</h1>
+
+          <p>
+            Track login events, patient activity, treatment actions, facility changes,
+            signup approvals, and plan activation events.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="location.href='dashboard.html'">
+            Dashboard
+          </button>
+
+          <button class="primary-btn" onclick="loadAuditLogs()">
+            Refresh Logs
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🔐</div>
+          <span>Security Trail</span>
+          <strong>Audit</strong>
+          <p>System activity tracking</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <span>User Events</span>
+          <strong>Login</strong>
+          <p>Staff access activity</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <span>Clinical Actions</span>
+          <strong>Records</strong>
+          <p>Patient and treatment changes</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🏥</div>
+          <span>Facility Actions</span>
+          <strong>Plans</strong>
+          <p>Approvals and access changes</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Activity Trail</h2>
+            <p>
+              Only authorized admin users should review security and compliance activity.
+            </p>
+          </div>
+
+          <input
+            class="search-input"
+            id="auditSearch"
+            oninput="filterAuditLogs()"
+            placeholder="Search logs..."
+          />
+        </div>
+
+        <div id="auditList" class="record-list">
+          <div class="patient-card">
+            <h3>Loading audit logs...</h3>
+            <p>Please wait while audit events load.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadAuditLogs();
+    });
+  </script>
+
+</body>
+</html>

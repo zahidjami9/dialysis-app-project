@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>New Treatment Record | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Treatment Record</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a class="active" href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <div class="sidebar-security">
+        <span>Draft Status</span>
+        <strong id="sidebarSave">Autosave Ready</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Real-Time Clinical Documentation</span>
+
+          <h1>Dialysis Treatment Record</h1>
+
+          <p>
+            Document dialysis orders, patient assessment, safety checks, monitoring rows,
+            files, response, recommendations, and final sign-off.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="status-pill green" id="saveStatus">Autosave ready</span>
+
+          <button class="secondary-btn" onclick="location.href='records.html'">
+            View Records
+          </button>
+
+          <button class="secondary-btn" onclick="clearTreatmentDraft()">
+            Clear
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <span>Record Mode</span>
+          <strong>Draft</strong>
+          <p>Autosaves while documenting</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🎙️</div>
+          <span>Voice Notes</span>
+          <strong>Ready</strong>
+          <p>Dictation-enabled fields</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📎</div>
+          <span>Files</span>
+          <strong>Attach</strong>
+          <p>Flowsheet PDF/image upload</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔒</div>
+          <span>Final Status</span>
+          <strong>Lock</strong>
+          <p>Signed records are protected</p>
+        </div>
+      </section>
+
+      <section class="form-grid">
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Patient Identification</h2>
+              <p>Confirm the patient and treating facility.</p>
+            </div>
+
+            <span class="status-pill blue">Step 01</span>
+          </div>
+
+          <div class="voice-field">
+            <input id="tPatientName" placeholder="Patient name" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('tPatientName')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="voice-field">
+            <input id="tMrn" placeholder="MRN / Patient ID" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('tMrn')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="voice-field">
+            <input id="tFacility" placeholder="Facility / Dialysis center" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('tFacility')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="voice-field">
+            <input id="tStaff" placeholder="Treating staff / clinician" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('tStaff')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <input id="tDate" type="date" oninput="autoSaveTreatment()" />
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Doctor Prescription / Orders</h2>
+              <p>Clinical instructions for this dialysis session.</p>
+            </div>
+
+            <span class="status-pill blue">Step 02</span>
+          </div>
+
+          <div class="voice-field">
+            <input id="duration" placeholder="Dialysis duration e.g. 4 hours" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('duration')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="voice-field">
+            <input id="dialyzer" placeholder="Dialyzer type" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('dialyzer')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="dual-input">
+            <input id="bfrOrder" placeholder="BFR order" oninput="autoSaveTreatment()" />
+            <input id="dfrOrder" placeholder="DFR order" oninput="autoSaveTreatment()" />
+          </div>
+
+          <div class="dual-input">
+            <input id="ufGoal" placeholder="UF goal" oninput="autoSaveTreatment()" />
+            <input id="heparin" placeholder="Heparin order" oninput="autoSaveTreatment()" />
+          </div>
+
+          <textarea id="doctorInstructions" placeholder="Doctor instructions / prescription notes" oninput="autoSaveTreatment()"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Pre-Treatment Assessment</h2>
+              <p>Document patient condition before dialysis starts.</p>
+            </div>
+
+            <span class="status-pill blue">Step 03</span>
+          </div>
+
+          <div class="dual-input">
+            <input id="preWeight" placeholder="Pre-treatment weight" oninput="autoSaveTreatment()" />
+            <input id="preBP" placeholder="Pre-treatment BP" oninput="autoSaveTreatment()" />
+          </div>
+
+          <div class="dual-input">
+            <input id="prePulse" placeholder="Pulse" oninput="autoSaveTreatment()" />
+            <input id="accessCondition" placeholder="Access condition" oninput="autoSaveTreatment()" />
+          </div>
+
+          <div class="voice-field">
+            <input id="chiefComplaint" placeholder="Chief complaint" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('chiefComplaint')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="voice-field">
+            <input id="breathSounds" placeholder="Breath sounds" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('breathSounds')" title="Voice dictation">🎙️</button>
+          </div>
+
+          <div class="voice-field">
+            <input id="cardiacRhythm" placeholder="Cardiac rhythm" oninput="autoSaveTreatment()" />
+            <button onclick="startDictation('cardiacRhythm')" title="Voice dictation">🎙️</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Safety Checks</h2>
+              <p>Machine and treatment safety verification.</p>
+            </div>
+
+            <span class="status-pill blue">Step 04</span>
+          </div>
+
+          <div class="dual-input">
+            <input id="chlorine" placeholder="Chlorine ppm" oninput="autoSaveTreatment()" />
+            <input id="machineTemp" placeholder="Machine temp" oninput="autoSaveTreatment()" />
+          </div>
+
+          <div class="dual-input">
+            <input id="conductivity" placeholder="Conductivity" oninput="autoSaveTreatment()" />
+            <input id="ph" placeholder="pH value" oninput="autoSaveTreatment()" />
+          </div>
+
+          <div class="check-grid">
+            <label><input type="checkbox" onchange="autoSaveTreatment()" /> Machine checked</label>
+            <label><input type="checkbox" onchange="autoSaveTreatment()" /> Access verified</label>
+            <label><input type="checkbox" onchange="autoSaveTreatment()" /> Emergency equipment ready</label>
+            <label><input type="checkbox" onchange="autoSaveTreatment()" /> Patient identity confirmed</label>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel wide-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Upload Flowsheet / Supporting File</h2>
+            <p>Attach PDF or image documentation to this treatment record.</p>
+          </div>
+
+          <button class="secondary-btn" onclick="uploadFlowsheetFile()">
+            Upload File
+          </button>
+        </div>
+
+        <div class="upload-box">
+          <input type="file" id="flowsheetFile" onchange="fileSelected()" />
+          <p id="fileStatus">No file selected yet.</p>
+        </div>
+      </section>
+
+      <section class="panel wide-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Intra-Treatment Monitoring</h2>
+            <p>Add BP, pulse, pressures, flow rates, symptoms, interventions, and notes.</p>
+          </div>
+
+          <button class="primary-btn" onclick="addFlowRow()">
+            + Add Monitoring Row
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>BP</th>
+                <th>Pulse</th>
+                <th>AP</th>
+                <th>VP</th>
+                <th>TMP</th>
+                <th>BFR</th>
+                <th>DFR</th>
+                <th>UF Rate</th>
+                <th>UF Removed</th>
+                <th>Symptoms</th>
+                <th>Intervention</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+
+            <tbody id="flowRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel wide-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Post-Treatment Result / After Effect</h2>
+            <p>Document patient response, complications, and care recommendations.</p>
+          </div>
+
+          <span class="status-pill blue">Step 05</span>
+        </div>
+
+        <div class="form-grid compact">
+          <input id="postWeight" placeholder="Post-treatment weight" oninput="autoSaveTreatment()" />
+          <input id="postBP" placeholder="Post-treatment BP" oninput="autoSaveTreatment()" />
+          <input id="treatmentOutcome" placeholder="Treatment outcome e.g. Stable / Improved" oninput="autoSaveTreatment()" />
+          <input id="doctorReview" placeholder="Doctor review status" oninput="autoSaveTreatment()" />
+        </div>
+
+        <textarea id="patientResponse" placeholder="Patient response after treatment" oninput="autoSaveTreatment()"></textarea>
+        <textarea id="complications" placeholder="Complications / symptoms / medication response" oninput="autoSaveTreatment()"></textarea>
+        <textarea id="recommendations" placeholder="Recommendations for next treatment / care team notes" oninput="autoSaveTreatment()"></textarea>
+      </section>
+
+      <section class="panel wide-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Final Sign-off</h2>
+            <p>Sign and lock this record after final clinical documentation.</p>
+          </div>
+
+          <span class="status-pill green">Final</span>
+        </div>
+
+        <div class="dual-input">
+          <input id="initials" placeholder="Staff initials" oninput="autoSaveTreatment()" />
+          <input id="signatureName" placeholder="Signature name" oninput="autoSaveTreatment()" />
+        </div>
+
+        <textarea id="finalNotes" placeholder="Final sign-off notes" oninput="autoSaveTreatment()"></textarea>
+
+        <div class="action-row">
+          <button class="secondary-btn" onclick="clearTreatmentDraft()">
+            Clear Draft
+          </button>
+
+          <button class="primary-btn" onclick="signAndLock()">
+            Sign & Lock
+          </button>
+
+          <button class="dark-btn" onclick="exportDemo()">
+            Export Report
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const loadedFromBackend = await loadTreatmentDraftFromBackend();
+
+      if (!loadedFromBackend) {
+        loadTreatmentDraft();
+        addFlowRow();
+      }
+    });
+  </script>
+
+</body>
+</html>

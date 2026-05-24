@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>User Management | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>User Management</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a class="active" href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Platform Administration</span>
+
+          <h1>User Management</h1>
+
+          <p>
+            Manage registered users, roles, facilities, approval status, trial details,
+            and platform-level account visibility.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="location.href='admin-approvals.html'">
+            Pending Approvals
+          </button>
+
+          <button class="primary-btn" onclick="loadAllUsers()">
+            Refresh Users
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <span>Total Users</span>
+          <strong id="totalUsersCount">0</strong>
+          <p>All registered accounts</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <span>Pending</span>
+          <strong id="pendingUsersCount">0</strong>
+          <p>Awaiting admin approval</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <span>Active</span>
+          <strong id="activeUsersCount">0</strong>
+          <p>Approved platform users</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🏥</div>
+          <span>Facilities</span>
+          <strong id="facilityUsersCount">0</strong>
+          <p>Unique clinics/facilities</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>All User Accounts</h2>
+            <p>
+              Search users by name, email, role, status, country, clinic, facility,
+              or subscription/trial information.
+            </p>
+          </div>
+
+          <input
+            class="search-input"
+            id="userSearch"
+            oninput="filterAllUsers()"
+            placeholder="Search users..."
+          />
+        </div>
+
+        <div id="allUsersList" class="record-list">
+          <div class="patient-card">
+            <h3>Loading users...</h3>
+            <p>Please wait while user accounts load.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+<div class="plan-modal-overlay" id="planModalOverlay" style="display: none;">
+  <div class="plan-modal">
+    <button class="modal-close-btn" onclick="closeActivatePlanModal()">×</button>
+
+    <span class="page-kicker">Plan Activation</span>
+
+    <h2>Activate Facility Plan</h2>
+
+    <p id="planFacilityName">
+      Select a subscription plan for this facility.
+    </p>
+
+    <input type="hidden" id="activateFacilityId" />
+
+    <div class="plan-options">
+     <button class="secondary-btn" onclick="activateFacilityPlanFromUI('Individual User')">
+  Individual User
+</button>
+
+<button class="primary-btn" onclick="activateFacilityPlanFromUI('Facility Administration')">
+  Facility Administration
+</button>
+
+<button class="secondary-btn" onclick="activateFacilityPlanFromUI('Facility IP Infrastructure')">
+  Facility IP Infrastructure
+</button>
+    </div>
+  </div>
+</div>
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadAllUsers();
+    });
+  </script>
+
+</body>
+</html>

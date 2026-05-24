@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Admin Approvals | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Signup Approvals</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a class="active" href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">SaaS Account Control</span>
+
+          <h1>Signup Approvals</h1>
+
+          <p>
+            Review new facility and staff signup requests. Approval activates the account
+            and starts the facility’s 3-day free trial.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="location.href='user-management.html'">
+            User Management
+          </button>
+
+          <button class="primary-btn" onclick="loadPendingUsers()">
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <span>Pending Requests</span>
+          <strong>Review</strong>
+          <p>New users waiting approval</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <span>Approval Action</span>
+          <strong>Trial</strong>
+          <p>Starts 3-day free trial</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🏥</div>
+          <span>Facility Account</span>
+          <strong>Create</strong>
+          <p>Clinic profile linked to user</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📧</div>
+          <span>Email Notice</span>
+          <strong>Ready</strong>
+          <p>Approval email if configured</p>
+        </div>
+      </section>
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Subscription & Facility Status</h2>
+      <p>Your current facility access, trial status, plan, and logged-in role.</p>
+    </div>
+
+    <span class="status-pill blue" id="subscriptionStatusPill">Checking</span>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span>Facility Name</span>
+      <strong id="dashFacilityName">Not available</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Facility Status</span>
+      <strong id="dashFacilityStatus">Not available</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Current Plan</span>
+      <strong id="dashFacilityPlan">Not available</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Trial Ends At</span>
+      <strong id="dashTrialEndsAt">Not available</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Logged-in User</span>
+      <strong id="dashLoggedUser">Not available</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>User Role</span>
+      <strong id="dashUserRole">Not available</strong>
+    </div>
+  </div>
+</section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Pending Signup Requests</h2>
+            <p>
+              Approve valid accounts or reject incomplete requests. Only Super Admin should manage approvals.
+            </p>
+          </div>
+
+          <input
+            class="search-input"
+            id="approvalSearch"
+            oninput="filterApprovalRequests()"
+            placeholder="Search requests..."
+          />
+        </div>
+
+        <div id="pendingUsersList" class="patient-grid">
+          <div class="patient-card">
+            <h3>Loading requests...</h3>
+            <p>Please wait while signup requests load.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadPendingUsers();
+    });
+  </script>
+
+</body>
+</html>

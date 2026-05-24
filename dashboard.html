@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dashboard | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Clinical Dashboard</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <span class="page-kicker">Premium Clinical Workspace</span>
+
+          <h1>Clinical Dashboard</h1>
+
+          <p>
+            Review live patient activity, treatment documentation, locked records,
+            and approved facility access from one secure workspace.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="location.href='patients.html'">
+            View Patients
+          </button>
+
+          <button class="primary-btn" onclick="location.href='treatment.html'">
+            + New Treatment
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <span>Total Patient Records</span>
+          <strong id="totalPatients">0</strong>
+          <p>Approved patient profiles</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🩺</div>
+          <span>Treatment Records</span>
+          <strong id="totalTreatments">0</strong>
+          <p>Drafts, reviews, and signed records</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <span>Locked Records</span>
+          <strong id="lockedTreatments">0</strong>
+          <p>Signed clinical documentation</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🏥</div>
+          <span>Facilities Connected</span>
+          <strong id="totalFacilities">0</strong>
+          <p>Secure exchange enabled</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Subscription & Facility Status</h2>
+            <p>Your current facility access, trial status, plan, and logged-in role.</p>
+          </div>
+
+          <span class="status-pill blue" id="subscriptionStatusPill">Checking</span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span>Facility Name</span>
+            <strong id="dashFacilityName">Not available</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Facility Status</span>
+            <strong id="dashFacilityStatus">Not available</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Current Plan</span>
+            <strong id="dashFacilityPlan">Not available</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Trial Ends At</span>
+            <strong id="dashTrialEndsAt">Not available</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Logged-in User</span>
+            <strong id="dashLoggedUser">Not available</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>User Role</span>
+            <strong id="dashUserRole">Not available</strong>
+          </div>
+        </div>
+
+        <div class="permission-hidden-note" id="planAccessMessage">
+          Checking your access plan...
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+
+        <div class="panel large-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Recent Treatment Records</h2>
+              <p>Latest dialysis documentation activity from the database.</p>
+            </div>
+
+            <span class="status-pill green">Live</span>
+          </div>
+
+          <div class="record-list" id="dashboardRecentRecords">
+            <div class="patient-card">
+              <h3>Loading recent records...</h3>
+              <p>Please wait while treatment records load.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Security Controls</h2>
+              <p>Clinical access and documentation safeguards.</p>
+            </div>
+
+            <span class="status-pill blue">Protected</span>
+          </div>
+
+          <ul class="security-list">
+            <li>Secure login required before patient access</li>
+            <li>Role-based access for doctors, nurses, technicians, and admins</li>
+            <li>Audit logs for important user and record activity</li>
+            <li>Draft autosave and signed record locking workflow</li>
+            <li>Auto logout enabled for inactivity protection</li>
+          </ul>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=100"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadDashboardData();
+      loadDashboardSubscriptionStatus();
+      applyDashboardPlanMessage();
+    });
+  </script>
+
+</body>
+</html>

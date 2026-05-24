@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Patient Detail | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Patient Profile</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Patient Clinical Profile</span>
+
+          <h1 id="patientDetailTitle">Patient Detail</h1>
+
+          <p id="patientDetailSubtitle">
+            Loading patient information...
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="location.href='patients.html'">
+            All Patients
+          </button>
+
+          <button class="primary-btn" onclick="startTreatmentFromDetail()">
+            + New Treatment
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <span>Patient Profile</span>
+          <strong>MRN</strong>
+          <p>Identity and clinical summary</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🩺</div>
+          <span>Treatment History</span>
+          <strong>Linked</strong>
+          <p>Records connected by MRN</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📎</div>
+          <span>Clinical Files</span>
+          <strong>View</strong>
+          <p>Files inside treatment records</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔐</div>
+          <span>Access</span>
+          <strong>Secure</strong>
+          <p>Role-based patient workflow</p>
+        </div>
+      </section>
+
+      <section id="patientDetailBox">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Loading patient...</h2>
+              <p>Please wait while patient profile loads.</p>
+            </div>
+
+            <span class="status-pill blue">Loading</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Patient Treatment History</h2>
+            <p>
+              Previous treatment records linked with this patient/MRN.
+            </p>
+          </div>
+
+          <span class="status-pill green">Clinical Timeline</span>
+        </div>
+
+        <div id="patientTreatmentHistory" class="record-list">
+          <div class="patient-card">
+            <h3>Loading treatment history...</h3>
+            <p>Please wait while previous records load.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadPatientDetail();
+    });
+  </script>
+
+</body>
+</html>

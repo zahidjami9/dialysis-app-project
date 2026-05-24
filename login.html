@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Login | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-body">
+
+  <main class="auth-wrapper">
+
+    <section class="auth-left">
+      <div class="brand-mark light">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis Bedside</h3>
+          <span>Secure clinical access</span>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <div class="eyebrow">Protected workspace</div>
+
+        <h1>Welcome back to premium dialysis documentation.</h1>
+
+        <p>
+          Access patient profiles, treatment drafts, signed records, uploaded flowsheets,
+          audit logs, and facility-level documentation tools from one secure workspace.
+        </p>
+
+        <div class="auth-points">
+          <span>Role-based access</span>
+          <span>Audit tracked</span>
+          <span>Facility approved</span>
+          <span>3-day trial ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-right">
+      <div class="auth-card fade-up">
+        <div class="mobile-brand">
+          <div class="brand-icon">DB</div>
+
+          <div>
+            <h3>Dialysis Bedside</h3>
+            <span>Secure Login</span>
+          </div>
+        </div>
+
+        <span class="page-kicker">Staff Portal</span>
+
+        <h2>Login Securely</h2>
+
+        <p>
+          Use your approved staff account to continue.
+        </p>
+
+        <form onsubmit="loginUser(event)">
+          <label>Email Address</label>
+          <input id="email" type="email" placeholder="doctor@facility.com" required />
+
+          <label>Password</label>
+          <input id="password" type="password" placeholder="Enter your password" required />
+
+          <button class="primary-btn full-btn" type="submit">
+            Continue to Dashboard
+          </button>
+        </form>
+
+        <div class="auth-link-panel">
+          <p>
+            New facility?
+            <a href="signup.html">Request access / Start 3-day trial</a>
+          </p>
+
+          <p>
+            Trial expired?
+            <a href="plans.html">View subscription plans</a>
+          </p>
+        </div>
+
+        <button class="biometric-btn" onclick="faceIdDemo()">
+          Use Face ID / Touch ID
+        </button>
+
+        <div class="auth-footer">
+          <span>Admin approval required</span>
+          <span>Secure staff access</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=70"></script>
+</body>
+</html>

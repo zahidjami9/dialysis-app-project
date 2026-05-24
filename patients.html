@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Patients | Dialysis Bedside</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="mobile-topbar">
+    <div class="mobile-logo">
+      <div class="brand-icon">DB</div>
+
+      <div>
+        <h3>Dialysis Bedside</h3>
+        <span>Patient Registry</span>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">×</button>
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">DB</div>
+
+        <div>
+          <h3>Dialysis</h3>
+          <span>Bedside</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="patients.html">Patients</a>
+        <a href="treatment.html">New Treatment Record</a>
+        <a href="records.html">Treatment Records</a>
+        <a href="exchange.html">Secure Exchange</a>
+        <a href="audit-logs.html">Audit Logs</a>
+        <a href="admin-approvals.html">Admin Approvals</a>
+        <a href="user-management.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-security">
+        <span>Logged-in Role</span>
+        <strong id="userRoleBadge">Protected</strong>
+      </div>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div>
+          <span class="page-kicker">Patient Registry</span>
+
+          <h1>Patient Records</h1>
+
+          <p>
+            Create and manage patient profiles, MRN details, diagnosis,
+            dialysis access, medications, allergies, and clinical notes.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="secondary-btn" onclick="location.href='records.html'">
+            Treatment Records
+          </button>
+
+          <button class="primary-btn" onclick="focusAddPatient()">
+            + Add Patient
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <span>Patient Profiles</span>
+          <strong>Live</strong>
+          <p>Records saved securely</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🩺</div>
+          <span>Clinical Use</span>
+          <strong>MRN</strong>
+          <p>Search by patient ID</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📎</div>
+          <span>Treatment Link</span>
+          <strong>Ready</strong>
+          <p>Start treatment from profile</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🔐</div>
+          <span>Access Mode</span>
+          <strong>Secure</strong>
+          <p>Role-based workflow</p>
+        </div>
+      </section>
+
+      <section class="panel" id="addPatientPanel">
+        <div class="panel-head">
+          <div>
+            <h2>Add Patient Record</h2>
+            <p>
+              Enter essential patient information for dialysis treatment documentation.
+            </p>
+          </div>
+
+          <span class="status-pill blue">New Profile</span>
+        </div>
+
+        <form class="patient-form" onsubmit="addPatient(event)">
+          <input id="patientName" type="text" placeholder="Patient name" required />
+          <input id="patientMrn" type="text" placeholder="MRN / Patient ID" required />
+          <input id="patientDob" type="text" placeholder="DOB / Age" />
+          <input id="patientFacility" type="text" placeholder="Facility" required />
+          <input id="patientDiagnosis" type="text" placeholder="Primary diagnosis" />
+          <input id="patientAccess" type="text" placeholder="Dialysis access type" />
+          <input id="patientMedication" type="text" placeholder="Current medications" />
+
+          <button class="primary-btn" type="submit">
+            Save Patient
+          </button>
+        </form>
+      </section>
+
+      <section class="panel" id="editPatientPanel" style="display: none;">
+        <div class="panel-head">
+          <div>
+            <h2>Edit Patient Record</h2>
+            <p>
+              Update patient profile details and save changes to the secure database.
+            </p>
+          </div>
+
+          <button class="secondary-btn" onclick="closeEditPatient()">
+            Cancel
+          </button>
+        </div>
+
+        <form class="patient-form" onsubmit="updatePatient(event)">
+          <input type="hidden" id="editPatientId" />
+
+          <input id="editPatientName" type="text" placeholder="Patient name" required />
+          <input id="editPatientMrn" type="text" placeholder="MRN / Patient ID" required />
+          <input id="editPatientDob" type="text" placeholder="DOB / Age" />
+          <input id="editPatientFacility" type="text" placeholder="Facility" required />
+          <input id="editPatientDiagnosis" type="text" placeholder="Primary diagnosis" />
+          <input id="editPatientAccess" type="text" placeholder="Dialysis access type" />
+          <input id="editPatientMedication" type="text" placeholder="Current medications" />
+
+          <textarea id="editPatientAllergies" placeholder="Allergies"></textarea>
+          <textarea id="editPatientNotes" placeholder="Clinical notes"></textarea>
+
+          <button class="primary-btn" type="submit">
+            Update Patient
+          </button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Patient List</h2>
+            <p>
+              Search by patient name, MRN, diagnosis, medication, access type, or facility.
+            </p>
+          </div>
+
+          <input
+            class="search-input"
+            id="patientSearch"
+            oninput="renderPatients()"
+            placeholder="Search patient..."
+          />
+        </div>
+
+        <div id="patientList" class="patient-grid">
+          <div class="patient-card">
+            <h3>Loading patients...</h3>
+            <p>Please wait while patient records load.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js?v=80"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      renderPatients();
+    });
+  </script>
+
+</body>
+</html>
